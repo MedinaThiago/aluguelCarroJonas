@@ -1,13 +1,24 @@
-const BASE_URL = '/clientes';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080').replace(/\/$/, '');
+const BASE_URL = `${API_BASE_URL}/clientes`;
 
-function toJsonOrThrow(response, action) {
-  if (response.ok) {
-    if (response.status === 204) return null;
-    return response.json();
-  }
-  return response.text().then((text) => {
+async function toJsonOrThrow(response, action) {
+  if (!response.ok) {
+    const text = await response.text();
     throw new Error(`Erro ao ${action}: ${response.status} ${text}`);
-  });
+  }
+
+  if (response.status === 204) return null;
+
+  const contentType = response.headers.get('content-type') ?? '';
+  if (!contentType.includes('application/json')) {
+    const text = await response.text();
+    throw new Error(
+      `Resposta inesperada ao ${action}: esperado JSON, recebido "${contentType || 'desconhecido'}". ` +
+        'Confirme se o backend está rodando e se VITE_API_BASE_URL está correto.',
+    );
+  }
+
+  return response.json();
 }
 
 export function listarClientes(busca = '') {

@@ -6,6 +6,7 @@ import ClienteViewPage from './pages/ClienteViewPage';
 function App() {
   return (
     <Routes>
+      <Route path="/" element={<Navigate to="/clientes" replace />} />
       <Route path="/clientes" element={<ClienteListPage />} />
       <Route path="/clientes/create" element={<ClienteFormPage mode="create" />} />
       <Route path="/clientes/:id/edit" element={<ClienteFormPage mode="edit" />} />

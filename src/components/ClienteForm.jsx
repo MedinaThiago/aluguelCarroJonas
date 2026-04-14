@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 const blankForm = {
   nome: '',
@@ -54,6 +54,10 @@ function ClienteForm({ mode, initialData, onSubmit, onBack, loading }) {
   }, [initialData]);
 
   const [formData, setFormData] = useState(initialState);
+
+  useEffect(() => {
+    setFormData(initialState);
+  }, [initialState]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
